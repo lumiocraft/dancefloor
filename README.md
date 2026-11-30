@@ -16,7 +16,9 @@ Live: https://lumiocraft.github.io/lumio-dancefloor/
 
 1. Download `index.html` (or clone the repo).
 2. Open it in Chrome, Edge, Firefox or Safari.
-3. Press **Demo beat**, **Audio file** or **Mic**.
+3. Press **Demo beat**, **Audio file**, **Mic** or **Tab audio**.
+
+To dance to YouTube or Spotify Web: press **Tab audio**, pick the tab, and tick **Share tab audio**.
 
 No build step, no server, no network requests.
 
@@ -24,7 +26,8 @@ No build step, no server, no network requests.
 
 | Control | Options |
 |---|---|
-| Source | Mic, audio file (any format your browser plays), demo beat at 118 bpm |
+| Source | Mic, audio file (any format your browser plays), shared tab audio (Chrome/Edge), demo beat at 118 bpm |
+| Clip | 10 second WebM recording of the canvas plus sound, saved to your downloads |
 | Characters | Cats, ghosts, robots, blobs |
 | Dancers | 1, 3, 5 or 7 |
 | Theme | Neon, Sunset, Mint, Mono |
@@ -38,7 +41,7 @@ The Web Audio analyser measures bass, treble and overall level. A sudden bass ri
 ## Honest limits
 
 - The microphone needs permission, and browsers only allow it on `https://` pages or `file://`/localhost. Opening the file directly works.
-- It listens to a microphone or a file, not to your system audio. To react to what your PC is playing, route it through a virtual audio cable and pick that as the mic.
+- Tab audio uses the browser's screen-share picker, so it works in Chrome and Edge, not Firefox or Safari. Whole-system audio is only offered on Windows and ChromeOS. The tab-audio and clip buttons were not exercised in the headless screenshot run; test them in your browser.
 - Beat detection is a simple bass threshold. Quiet or very bass-light tracks may not trigger beats.
 - Screenshots above are real renders of the app on the demo beat, taken in headless Chrome.
 
