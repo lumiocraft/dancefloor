@@ -8,7 +8,11 @@ A browser take on music-reactive desktop pets like BongoCat and DyberPet. Nothin
 
 ![Neon theme, three cats on the demo beat](docs/neon.svg)
 
-## Run it
+## Try it
+
+Live: https://lumiocraft.github.io/lumio-dancefloor/
+
+## Run it locally
 
 1. Download `index.html` (or clone the repo).
 2. Open it in Chrome, Edge, Firefox or Safari.
