@@ -12,7 +12,9 @@ h1{position:fixed;bottom:10px;left:14px;margin:0;font-size:12px;opacity:.5;lette
 <div id="ui">
 <button id="mic">🎤 Mic</button>
 <button id="file">🎵 Audio file</button>
+<button id="tab">🔊 Tab audio</button>
 <button id="demo">▶ Demo beat</button>
+<button id="rec">⏺ 10 s clip</button>
 <select id="who"><option value="cat">Cats</option><option value="ghost">Ghosts</option><option value="bot">Robots</option><option value="blob">Blobs</option></select>
 <select id="n"><option>1</option><option selected>3</option><option>5</option><option>7</option></select>
 <select id="theme"><option value="0">Neon</option><option value="1">Sunset</option><option value="2">Mint</option><option value="3">Mono</option></select>
@@ -29,6 +31,8 @@ function stop(){clearInterval(demoTimer);demoOn=false;if(src){try{src.disconnect
 $('mic').onclick=async()=>{stop();ctx();try{const s=await navigator.mediaDevices.getUserMedia({audio:true});src=ac.createMediaStreamSource(s);src.connect(an);$('st').textContent='listening to mic'}catch(e){$('st').textContent='mic blocked'}};
 $('file').onclick=()=>$('fi').click();
 $('fi').onchange=e=>{const f=e.target.files[0];if(!f)return;stop();ctx();const a=new Audio(URL.createObjectURL(f));a.loop=true;src=ac.createMediaElementSource(a);src.connect(an);an.connect(ac.destination);a.play();$('st').textContent=f.name};
+$('tab').onclick=async()=>{stop();ctx();try{if(!navigator.mediaDevices.getDisplayMedia)throw 0;const s=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});s.getVideoTracks().forEach(x=>x.stop());if(!s.getAudioTracks().length){$('st').textContent='no audio shared: tick "Share tab audio"';return}src=ac.createMediaStreamSource(s);src.connect(an);$('st').textContent='listening to shared tab audio'}catch(e){$('st').textContent='tab audio needs Chrome or Edge'}};
+$('rec').onclick=()=>{if(!window.MediaRecorder){$('st').textContent='recording not supported here';return}ctx();const dest=ac.createMediaStreamDestination();an.connect(dest);const ms=new MediaStream([...cv.captureStream(30).getVideoTracks(),...dest.stream.getAudioTracks()]);const r=new MediaRecorder(ms),ch=[];r.ondataavailable=e=>e.data.size&&ch.push(e.data);r.onstop=()=>{an.disconnect(dest);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(ch,{type:'video/webm'}));a.download='lumio-dancefloor.webm';a.click();$('st').textContent='clip saved'};r.start();$('st').textContent='recording 10 s...';setTimeout(()=>r.stop(),10000)};
 $('demo').onclick=()=>{stop();ctx();demoOn=true;let step=0;const bpm=118,ms=60000/bpm/2;
  const kick=()=>{const o=ac.createOscillator(),gn=ac.createGain();o.frequency.setValueAtTime(140,ac.currentTime);o.frequency.exponentialRampToValueAtTime(40,ac.currentTime+.15);gn.gain.setValueAtTime(1,ac.currentTime);gn.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.2);o.connect(gn);gn.connect(an);gn.connect(ac.destination);o.start();o.stop(ac.currentTime+.22)};
  const hat=()=>{const b=ac.createBuffer(1,2205,44100),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const s=ac.createBufferSource(),gn=ac.createGain(),f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=7000;gn.gain.value=.3;s.buffer=b;s.connect(f);f.connect(gn);gn.connect(an);gn.connect(ac.destination);s.start()};
