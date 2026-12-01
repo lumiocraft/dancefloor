@@ -1,12 +1,12 @@
 # Lumio Dancefloor
 
-[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![single file](https://img.shields.io/badge/single%20file-no%20dependencies-brightgreen) ![no tracking](https://img.shields.io/badge/telemetry-none-lightgrey)
+[![license: MIT](https://img.shields.io/badge/license-MIT-orange.svg)](LICENSE) ![single file](https://img.shields.io/badge/single%20file-no%20dependencies-brightgreen) ![no tracking](https://img.shields.io/badge/telemetry-none-lightgrey)
 
 Dancing characters that react to your music. Cats, ghosts, robots or blobs bounce, squash and throw particles on every beat, from your microphone, an audio file, or a built-in demo beat.
 
 A browser take on music-reactive desktop pets like BongoCat and DyberPet. Nothing to install, original art drawn in code, runs on any device.
 
-![Neon theme, three cats on the demo beat](docs/neon.svg)
+![Ember theme, three cats on the demo beat](docs/ember.svg)
 
 ## Try it
 
@@ -30,7 +30,7 @@ No build step, no server, no network requests.
 | Clip | 10 second WebM recording of the canvas plus sound, saved to your downloads |
 | Characters | Cats, ghosts, robots, blobs |
 | Dancers | 1, 3, 5 or 7 |
-| Theme | Neon, Sunset, Mint, Mono |
+| Theme | Ember, Sunset, Mint, Mono |
 
 ![Sunset theme](docs/sunset.svg)
 
@@ -44,6 +44,10 @@ The Web Audio analyser measures bass, treble and overall level. A sudden bass ri
 - Tab audio uses the browser's screen-share picker, so it works in Chrome and Edge, not Firefox or Safari. Whole-system audio is only offered on Windows and ChromeOS. The tab-audio and clip buttons were not exercised in the headless screenshot run; test them in your browser.
 - Beat detection is a simple bass threshold. Quiet or very bass-light tracks may not trigger beats.
 - Screenshots above are real renders of the app on the demo beat, taken in headless Chrome.
+
+## Design
+
+Warm charcoal background with solid fills, no gradients and no glow. Each frame is drawn on an opaque background, so there is no motion trail. Ember and Sunset use oranges and reds for energy, Mint uses greens, Mono is neutral. Buttons are plain text so the page has no coloured icons.
 
 ## Licence
 
