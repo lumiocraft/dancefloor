@@ -8,6 +8,12 @@ A browser take on music-reactive desktop pets like BongoCat and DyberPet. Nothin
 
 ![Three cats on the demo beat, Ember theme](docs/cats.png)
 
+Ghosts, robots (the chest meter follows the music) and blobs:
+
+![Ghosts](docs/ghosts.png)
+![Robots](docs/robots.png)
+![Blobs](docs/blobs.png)
+
 ## Try it
 
 Live: https://lumiocraft.github.io/dancefloor/
