@@ -58,3 +58,7 @@ Warm charcoal background with solid fills, no gradients and no glow. Each frame 
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
+
+---
+
+Made by Lumiocraft - https://github.com/lumiocraft
