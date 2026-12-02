@@ -10,7 +10,7 @@ A browser take on music-reactive desktop pets like BongoCat and DyberPet. Nothin
 
 ## Try it
 
-Live: https://lumiocraft.github.io/lumio-dancefloor/
+Live: https://lumiocraft.github.io/dancefloor/
 
 ## Run it locally
 
