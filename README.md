@@ -6,7 +6,7 @@ Dancing characters that react to your music. Cats, ghosts, robots or blobs bounc
 
 A browser take on music-reactive desktop pets like BongoCat and DyberPet. Nothing to install, original art drawn in code, runs on any device.
 
-![Ember theme, three cats on the demo beat](docs/ember.svg)
+![Three cats on the demo beat, Ember theme](docs/cats.png)
 
 ## Try it
 
