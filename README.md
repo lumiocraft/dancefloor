@@ -1,4 +1,4 @@
-# Lumio Dancefloor
+# Dancefloor
 
 [![license: MIT](https://img.shields.io/badge/license-MIT-orange.svg)](LICENSE) ![single file](https://img.shields.io/badge/single%20file-no%20dependencies-brightgreen) ![no tracking](https://img.shields.io/badge/telemetry-none-lightgrey)
 
