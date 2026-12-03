@@ -14,6 +14,14 @@ Ghosts, robots (the chest meter follows the music) and blobs:
 ![Robots](docs/robots.png)
 ![Blobs](docs/blobs.png)
 
+## Start here
+
+1. Download `dancefloor.zip` from the [latest release](https://github.com/lumiocraft/dancefloor/releases/latest) and unzip it.
+
+2. Open `index.html` in a browser. No build step, no server.
+
+3. Press a key or click to start; the [Controls](#controls) section lists what each one does.
+
 ## Try it
 
 Live: https://lumiocraft.github.io/dancefloor/
